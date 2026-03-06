@@ -3,11 +3,12 @@ FROM node:14
 # Set the working directory
 WORKDIR /app
 
-# Copy package.json and package-lock.json
+# Copy package files and TypeScript config
 COPY server/package*.json ./
+COPY server/tsconfig.json ./
 
 # Install dependencies
-RUN npm install --only=production
+RUN npm install
 
 # Copy the rest of the application code
 COPY server/src ./src

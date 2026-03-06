@@ -1,20 +1,12 @@
 import { Router } from 'express';
-import { 
-    enterDrawing, 
-    getPreviousWinners, 
-    selectWinner 
-} from '../controllers/drawingController';
-import { authenticate, adminOnly } from '../middleware/auth';
+import { enterDrawing, getPreviousWinners, selectWinner } from '../controllers/drawingController';
+import { authenticate } from '../middleware/auth';
+import adminOnly from '../middleware/adminOnly';
 
 const router = Router();
 
-// Route to enter the drawing
 router.post('/enter', authenticate, enterDrawing);
-
-// Route to get previous winners
 router.get('/winners', getPreviousWinners);
-
-// Route for admin to select a winner
-router.post('/select-winner', adminOnly, selectWinner);
+router.post('/select-winner', authenticate, adminOnly, selectWinner);
 
 export default router;

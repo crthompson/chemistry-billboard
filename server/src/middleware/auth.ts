@@ -1,21 +1,25 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 
-const authMiddleware = (req: Request, res: Response, next: NextFunction) => {
-    const token = req.headers['authorization']?.split(' ')[1];
+interface JwtPayload {
+  id: string;
+  isAdmin?: boolean;
+}
 
-    if (!token) {
-        return res.status(401).json({ message: 'No token provided' });
-    }
+export const authenticate = (req: Request, res: Response, next: NextFunction) => {
+  const token = req.headers.authorization?.split(' ')[1];
 
-    jwt.verify(token, process.env.JWT_SECRET as string, (err, decoded) => {
-        if (err) {
-            return res.status(403).json({ message: 'Failed to authenticate token' });
-        }
+  if (!token) {
+    return res.status(401).json({ message: 'No token provided' });
+  }
 
-        req.userId = (decoded as any).id; // Assuming the token contains the user ID
-        next();
-    });
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'secret') as JwtPayload;
+    req.userId = decoded.id;
+    next();
+  } catch (_err) {
+    return res.status(403).json({ message: 'Failed to authenticate token' });
+  }
 };
 
-export default authMiddleware;
+export default authenticate;

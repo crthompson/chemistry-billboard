@@ -1,0 +1,41 @@
+app = "chemistry-billboard"
+primary_region = "your-region" # e.g., "ord" for Chicago, "sfo" for San Francisco
+
+[build]
+  dockerfile = "./docker/Dockerfile.server"
+
+[env]
+  NODE_ENV = "production"
+
+[deploy]
+  release_command = "npm run migrate" # Adjust if you have a migration script
+
+[http]
+  service = "frontend"
+
+[[services]]
+  http_checks = []
+  processes = ["web"]
+  [services.http]
+    internal_port = 3000
+    force_https = true
+
+[[services.http.ports]]
+  handlers = ["http"]
+  port = "80"
+
+[[services.http.ports]]
+  handlers = ["tls", "http"]
+  port = "443"
+
+[metrics]
+  port = "9090" # Optional, for metrics collection
+
+[experimental]
+  allowed_public_ports = [80, 443]
+  auto_rollback = true
+
+[static]
+  [static.files]
+    include = ["client/build/**/*"]
+    exclude = ["client/build/**/*.map"]

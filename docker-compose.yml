@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  client:
+    build:
+      context: ./docker
+      dockerfile: Dockerfile.client
+    ports:
+      - "3000:3000"
+    depends_on:
+      - server
+    environment:
+      - REACT_APP_API_URL=http://server:5000
+
+  server:
+    build:
+      context: ./docker
+      dockerfile: Dockerfile.server
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./server/src:/app/src
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=your_database_url_here
+      - JWT_SECRET=your_jwt_secret_here
+
+networks:
+  default:
+    driver: bridge

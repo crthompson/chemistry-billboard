@@ -1,0 +1,27 @@
+# Ignore the node_modules directory
+node_modules
+
+# Ignore build output
+build
+dist
+
+# Ignore log files
+*.log
+
+# Ignore environment variable files
+.env
+
+# Ignore Dockerfile and docker-compose.yml
+Dockerfile
+docker-compose.yml
+
+# Ignore any temporary files
+*.tmp
+*.temp
+
+# Ignore coverage reports
+coverage
+
+# Ignore IDE specific files
+.vscode/
+.idea/

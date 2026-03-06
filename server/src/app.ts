@@ -1,5 +1,7 @@
 import express from 'express';
 import cors from 'cors';
+import path from 'path';
+import fs from 'fs';
 import routes from './routes';
 import errorHandler from './middleware/errorHandler';
 
@@ -14,6 +16,22 @@ app.get('/healthz', (_req, res) => {
 });
 
 app.use('/api', routes);
+
+const clientBuildPath = path.resolve(process.cwd(), '../client/build');
+const clientIndexPath = path.join(clientBuildPath, 'index.html');
+const hasClientBuild = fs.existsSync(clientIndexPath);
+
+if (hasClientBuild) {
+  app.use(express.static(clientBuildPath));
+  app.get('*', (_req, res) => {
+    res.sendFile(clientIndexPath);
+  });
+} else {
+  app.get('/', (_req, res) => {
+    res.status(200).send('Chemistry Billboard API is running. Frontend build not found yet.');
+  });
+}
+
 app.use(errorHandler);
 
 export default app;

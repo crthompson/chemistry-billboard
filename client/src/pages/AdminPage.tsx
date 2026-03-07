@@ -9,10 +9,10 @@ const AdminPage: React.FC = () => {
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
-        const fetchBillboards = async () => {
+        const loadBillboards = async () => {
             try {
                 const data = await fetchBillboards();
-                setBillboards(data);
+                setBillboards(Array.isArray(data) ? data : []);
             } catch (err) {
                 setError('Failed to fetch billboards');
             } finally {
@@ -20,13 +20,13 @@ const AdminPage: React.FC = () => {
             }
         };
 
-        fetchBillboards();
+        loadBillboards();
     }, []);
 
     const handleDelete = async (id: string) => {
         try {
             await deleteBillboard(id);
-            setBillboards(billboards.filter(b => b.id !== id));
+            setBillboards(billboards.filter((billboard: any) => (billboard.id || billboard._id) !== id));
         } catch (err) {
             setError('Failed to delete billboard');
         }
@@ -40,12 +40,15 @@ const AdminPage: React.FC = () => {
             <h1>Admin Dashboard</h1>
             <h2>Manage Billboards</h2>
             <ul>
-                {billboards.map(billboard => (
-                    <li key={billboard.id}>
-                        <span>{billboard.title}</span>
-                        <button onClick={() => handleDelete(billboard.id)}>Delete</button>
-                    </li>
-                ))}
+                {billboards.map((billboard: any) => {
+                    const billboardId = billboard.id || billboard._id;
+                    return (
+                        <li key={billboardId}>
+                            <span>{billboard.title}</span>
+                            <button onClick={() => handleDelete(billboardId)}>Delete</button>
+                        </li>
+                    );
+                })}
             </ul>
         </div>
     );

@@ -34,8 +34,14 @@ const BillboardArchive: React.FC = () => {
         <div>
             <h2>Billboard Archive</h2>
             <div className="billboard-archive">
-                {billboards.map((billboard) => (
-                    <BillboardCard key={billboard.id} billboard={billboard} />
+                {billboards.map((billboard: any, index: number) => (
+                    <BillboardCard
+                        key={billboard.id || billboard._id || index}
+                        title={billboard.title || 'Untitled'}
+                        date={billboard.date || `${billboard.month || ''} ${billboard.year || ''}`.trim()}
+                        description={billboard.description || billboard.content || ''}
+                        imageUrl={billboard.imageUrl || ''}
+                    />
                 ))}
             </div>
         </div>

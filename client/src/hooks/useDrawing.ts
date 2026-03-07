@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { fetchDrawingEntries, enterDrawing as submitDrawingEntry } from '../api/drawings';
+import { fetchDrawingEntries, submitDrawingEntry } from '../api/drawings';
 
 const useDrawing = () => {
   const [drawings, setDrawings] = useState<any[]>([]);
@@ -28,9 +28,11 @@ const useDrawing = () => {
     try {
       await submitDrawingEntry(entryData);
       setEntryStatus('success');
+      return true;
     } catch (err) {
       setEntryStatus('error');
       setError(err);
+      return false;
     } finally {
       setLoading(false);
     }
@@ -41,6 +43,7 @@ const useDrawing = () => {
     loading,
     error,
     entryStatus,
+    confirmation: entryStatus === 'success',
     enterDrawing,
   };
 };

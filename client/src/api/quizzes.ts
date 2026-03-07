@@ -21,3 +21,18 @@ export const submitQuizAnswers = async (quizId: string, answers: Record<string, 
   const response = await axios.post(`${API_URL}/submit`, { quizId, answers });
   return response.data;
 };
+
+export const createQuiz = async (quizData: any) => {
+  const response = await axios.post(API_URL, quizData);
+  return response.data;
+};
+
+export const updateQuiz = async (id: string, quizData: any) => {
+  const response = await axios.put(`${API_URL}/${id}`, quizData);
+  return response.data;
+};
+
+export const deleteQuiz = async (id: string) => {
+  const response = await axios.delete(`${API_URL}/${id}`);
+  return response.data;
+};

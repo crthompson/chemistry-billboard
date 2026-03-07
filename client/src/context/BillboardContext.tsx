@@ -1,11 +1,19 @@
 import React, { createContext, useState, useEffect } from 'react';
 import { fetchCurrentBillboard, fetchPreviousBillboards } from '../api/billboards';
 
-export const BillboardContext = createContext();
+interface BillboardContextType {
+    currentBillboard: any;
+    previousBillboards: any[];
+}
 
-export const BillboardProvider = ({ children }) => {
+export const BillboardContext = createContext<BillboardContextType>({
+    currentBillboard: null,
+    previousBillboards: [],
+});
+
+export const BillboardProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     const [currentBillboard, setCurrentBillboard] = useState(null);
-    const [previousBillboards, setPreviousBillboards] = useState([]);
+    const [previousBillboards, setPreviousBillboards] = useState<any[]>([]);
 
     useEffect(() => {
         const loadBillboards = async () => {

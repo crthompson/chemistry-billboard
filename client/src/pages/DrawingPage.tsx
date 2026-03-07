@@ -1,25 +1,13 @@
-import React, { useState } from 'react';
-import { useDrawing } from '../hooks/useDrawing';
+import React from 'react';
 import DrawingEntry from '../components/Drawing/DrawingEntry';
-import DrawingConfirmation from '../components/Drawing/DrawingConfirmation';
+import PreviousWinners from '../components/Drawing/PreviousWinners';
 
 const DrawingPage: React.FC = () => {
-    const { enterDrawing, confirmation } = useDrawing();
-    const [entryData, setEntryData] = useState(null);
-
-    const handleEntrySubmit = (data) => {
-        enterDrawing(data);
-        setEntryData(data);
-    };
-
     return (
         <div>
             <h1>Enter the Drawing</h1>
-            {confirmation ? (
-                <DrawingConfirmation entryData={entryData} />
-            ) : (
-                <DrawingEntry onSubmit={handleEntrySubmit} />
-            )}
+            <DrawingEntry />
+            <PreviousWinners />
         </div>
     );
 };

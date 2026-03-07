@@ -2,8 +2,9 @@ import React from 'react';
 import { useLocation } from 'react-router-dom';
 
 const DrawingConfirmation: React.FC = () => {
-    const location = useLocation();
-    const { name, email } = location.state || {};
+    const location = useLocation<{ name?: string; email?: string } | undefined>();
+    const name = location.state?.name;
+    const email = location.state?.email;
 
     return (
         <div className="drawing-confirmation">

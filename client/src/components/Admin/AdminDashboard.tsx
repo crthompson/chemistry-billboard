@@ -7,20 +7,27 @@ import './AdminDashboard.css';
 const AdminDashboard: React.FC = () => {
     const [currentBillboard, setCurrentBillboard] = useState<Billboard | null>(null);
     const [previousBillboards, setPreviousBillboards] = useState<Billboard[]>([]);
-    const [quizzes, setQuizzes] = useState([]);
-    const [drawings, setDrawings] = useState([]);
+    const [quizzes, setQuizzes] = useState<any[]>([]);
+    const [drawings, setDrawings] = useState<any[]>([]);
 
     useEffect(() => {
         const loadData = async () => {
-            const current = await fetchCurrentBillboard();
-            const previous = await fetchPreviousBillboards();
-            const quizzesData = await fetchQuizzes();
-            const drawingsData = await fetchDrawings();
+            try {
+                const current = await fetchCurrentBillboard();
+                const previous = await fetchPreviousBillboards();
+                const quizzesData = await fetchQuizzes();
+                const drawingsData = await fetchDrawings();
 
-            setCurrentBillboard(current);
-            setPreviousBillboards(previous);
-            setQuizzes(quizzesData);
-            setDrawings(drawingsData);
+                setCurrentBillboard(current || null);
+                setPreviousBillboards(Array.isArray(previous) ? previous : []);
+                setQuizzes(Array.isArray(quizzesData) ? quizzesData : []);
+                setDrawings(Array.isArray(drawingsData) ? drawingsData : []);
+            } catch (_error) {
+                setCurrentBillboard(null);
+                setPreviousBillboards([]);
+                setQuizzes([]);
+                setDrawings([]);
+            }
         };
 
         loadData();
@@ -54,16 +61,16 @@ const AdminDashboard: React.FC = () => {
             <section>
                 <h2>Quizzes</h2>
                 <ul>
-                    {quizzes.map(quiz => (
-                        <li key={quiz.id}>{quiz.title}</li>
+                    {quizzes.map((quiz, index) => (
+                        <li key={quiz.id || quiz._id || index}>{quiz.title || 'Untitled quiz'}</li>
                     ))}
                 </ul>
             </section>
             <section>
                 <h2>Drawings</h2>
                 <ul>
-                    {drawings.map(drawing => (
-                        <li key={drawing.id}>{drawing.title}</li>
+                    {drawings.map((drawing, index) => (
+                        <li key={drawing.id || drawing._id || index}>{drawing.name || drawing.title || 'Drawing entry'}</li>
                     ))}
                 </ul>
             </section>

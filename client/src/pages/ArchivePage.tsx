@@ -34,8 +34,14 @@ const ArchivePage: React.FC = () => {
         <div>
             <h1>Billboard Archive</h1>
             <div>
-                {billboards.map((billboard) => (
-                    <BillboardCard key={billboard.id} billboard={billboard} />
+                {billboards.map((billboard: any, index: number) => (
+                    <BillboardCard
+                        key={billboard.id || billboard._id || index}
+                        title={billboard.title || 'Untitled'}
+                        date={billboard.date || `${billboard.month || ''} ${billboard.year || ''}`.trim()}
+                        description={billboard.description || billboard.content || ''}
+                        imageUrl={billboard.imageUrl || ''}
+                    />
                 ))}
             </div>
         </div>

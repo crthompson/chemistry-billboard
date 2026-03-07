@@ -4,7 +4,11 @@ import { Quiz } from '../../types';
 
 const QuizForm: React.FC<{ quiz?: Quiz; onSave: () => void }> = ({ quiz, onSave }) => {
     const [title, setTitle] = useState<string>(quiz ? quiz.title : '');
-    const [questions, setQuestions] = useState<string[]>(quiz ? quiz.questions : ['']);
+    const [questions, setQuestions] = useState<string[]>(
+        quiz
+            ? quiz.questions.map((question: any) => question.questionText || question.question || '')
+            : ['']
+    );
 
     const handleQuestionChange = (index: number, value: string) => {
         const updatedQuestions = [...questions];

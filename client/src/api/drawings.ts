@@ -2,32 +2,46 @@ import axios from 'axios';
 
 const API_URL = '/api/drawings';
 
-// Function to enter a drawing
-export const enterDrawing = async (entryData) => {
+export const enterDrawing = async (entryData: { name: string; email: string }) => {
     try {
         const response = await axios.post(`${API_URL}/enter`, entryData);
         return response.data;
     } catch (error) {
-        throw new Error('Error entering drawing: ' + error.message);
+        const message = error instanceof Error ? error.message : 'unknown error';
+        throw new Error('Error entering drawing: ' + message);
     }
 };
 
-// Function to fetch previous winners
 export const fetchPreviousWinners = async () => {
     try {
         const response = await axios.get(`${API_URL}/winners`);
         return response.data;
     } catch (error) {
-        throw new Error('Error fetching previous winners: ' + error.message);
+        const message = error instanceof Error ? error.message : 'unknown error';
+        throw new Error('Error fetching previous winners: ' + message);
     }
 };
 
-// Function to fetch drawing entries
 export const fetchDrawingEntries = async () => {
     try {
         const response = await axios.get(`${API_URL}/entries`);
         return response.data;
     } catch (error) {
-        throw new Error('Error fetching drawing entries: ' + error.message);
+        const message = error instanceof Error ? error.message : 'unknown error';
+        throw new Error('Error fetching drawing entries: ' + message);
     }
 };
+
+export const deleteDrawingEntry = async (id: string) => {
+    try {
+        const response = await axios.delete(`${API_URL}/entries/${id}`);
+        return response.data;
+    } catch (error) {
+        const message = error instanceof Error ? error.message : 'unknown error';
+        throw new Error('Error deleting drawing entry: ' + message);
+    }
+};
+
+export const submitDrawingEntry = enterDrawing;
+export const getPreviousWinners = fetchPreviousWinners;
+export const getDrawingEntries = fetchDrawingEntries;

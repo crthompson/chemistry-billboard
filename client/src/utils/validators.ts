@@ -1,7 +1,5 @@
-import { isEmail } from 'validator';
-
 export const validateEmail = (email: string): boolean => {
-    return isEmail(email);
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 };
 
 export const validateRequired = (value: string): boolean => {

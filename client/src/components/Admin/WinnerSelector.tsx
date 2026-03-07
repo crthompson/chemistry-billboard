@@ -17,8 +17,8 @@ const WinnerSelector: React.FC = () => {
     }, []);
 
     const handleSelectWinner = async () => {
-        const selectedWinner = await selectWinner(entries);
-        setWinner(selectedWinner);
+        const selectedWinner = await selectWinner();
+        setWinner(selectedWinner?.winner?.name || selectedWinner?.name || null);
     };
 
     return (

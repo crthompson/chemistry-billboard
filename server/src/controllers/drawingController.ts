@@ -13,6 +13,30 @@ export const enterDrawing = async (req: Request, res: Response) => {
   }
 };
 
+export const getDrawingEntries = async (_req: Request, res: Response) => {
+  try {
+    const entries = await DrawingEntry.find().sort({ submittedAt: -1 });
+    res.status(200).json(entries);
+  } catch (error) {
+    res.status(500).json({ message: 'Error fetching drawing entries', error });
+  }
+};
+
+export const deleteDrawingEntry = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const deleted = await DrawingEntry.findByIdAndDelete(id);
+
+    if (!deleted) {
+      return res.status(404).json({ message: 'Drawing entry not found' });
+    }
+
+    res.status(200).json({ message: 'Drawing entry deleted successfully' });
+  } catch (error) {
+    res.status(500).json({ message: 'Error deleting drawing entry', error });
+  }
+};
+
 export const getPreviousWinners = async (_req: Request, res: Response) => {
   try {
     const winners = await Winner.find().sort({ dateWon: -1 });

@@ -50,6 +50,12 @@ export const deleteQuiz = async (id) => {
     return response.data;
 };
 
+// Function to fetch drawing entries
+export const fetchDrawings = async () => {
+    const response = await axios.get(`${API_URL}/drawings`);
+    return response.data;
+};
+
 // Function to select a winner from the drawing entries
 export const selectWinner = async () => {
     const response = await axios.post(`${API_URL}/drawings/select-winner`);

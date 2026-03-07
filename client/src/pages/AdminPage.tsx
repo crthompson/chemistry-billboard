@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { getBillboards, deleteBillboard } from '../../api/admin';
-import { Billboard } from '../../types';
+import { fetchBillboards, deleteBillboard } from '../api/admin';
+import { Billboard } from '../types';
 import './AdminPage.css';
 
 const AdminPage: React.FC = () => {
@@ -11,7 +11,7 @@ const AdminPage: React.FC = () => {
     useEffect(() => {
         const fetchBillboards = async () => {
             try {
-                const data = await getBillboards();
+                const data = await fetchBillboards();
                 setBillboards(data);
             } catch (err) {
                 setError('Failed to fetch billboards');

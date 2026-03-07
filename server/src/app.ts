@@ -17,7 +17,7 @@ app.get('/healthz', (_req, res) => {
 
 app.use('/api', routes);
 
-const clientBuildPath = path.resolve(process.cwd(), '../client/build');
+const clientBuildPath = path.resolve(__dirname, '../../client/build');
 const clientIndexPath = path.join(clientBuildPath, 'index.html');
 const hasClientBuild = fs.existsSync(clientIndexPath);
 

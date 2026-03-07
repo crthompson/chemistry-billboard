@@ -1,0 +1,15 @@
+.admin-page {
+  padding: 1rem;
+}
+
+.admin-page ul {
+  list-style: none;
+  padding: 0;
+}
+
+.admin-page li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin: 0.5rem 0;
+}

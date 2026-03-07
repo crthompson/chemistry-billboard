@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { fetchCurrentBillboard, fetchPreviousBillboards } from '../api/billboards';
+import { fetchCurrentBillboard, fetchPreviousBillboards, createBillboard } from '../api/billboards';
 
 const useBillboard = () => {
     const [currentBillboard, setCurrentBillboard] = useState(null);
@@ -24,7 +24,12 @@ const useBillboard = () => {
         loadBillboards();
     }, []);
 
-    return { currentBillboard, previousBillboards, loading, error };
+    const addBillboard = async (billboardData: any) => {
+        return createBillboard(billboardData);
+    };
+
+    return { currentBillboard, previousBillboards, loading, error, addBillboard };
 };
 
+export { useBillboard };
 export default useBillboard;

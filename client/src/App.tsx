@@ -11,21 +11,23 @@ import LoginPage from './pages/LoginPage';
 import AdminPage from './pages/AdminPage';
 
 const App: React.FC = () => {
-    return (
-        <Router>
-            <Header />
-            <Navbar />
-            <Switch>
-                <Route path="/" exact component={HomePage} />
-                <Route path="/archive" component={ArchivePage} />
-                <Route path="/quiz" component={QuizPage} />
-                <Route path="/drawing" component={DrawingPage} />
-                <Route path="/login" component={LoginPage} />
-                <Route path="/admin" component={AdminPage} />
-            </Switch>
-            <Footer />
-        </Router>
-    );
+  return (
+    <Router>
+      <div className="app-shell">
+        <Header />
+        <Navbar />
+        <Switch>
+          <Route path="/" exact component={HomePage} />
+          <Route path="/archive" component={ArchivePage} />
+          <Route path="/quiz" component={QuizPage} />
+          <Route path="/drawing" component={DrawingPage} />
+          <Route path="/login" component={LoginPage} />
+          <Route path="/admin" component={AdminPage} />
+        </Switch>
+        <Footer />
+      </div>
+    </Router>
+  );
 };
 
 export default App;

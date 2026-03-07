@@ -3,30 +3,20 @@ import { Link } from 'react-router-dom';
 import './Navbar.css';
 
 const Navbar: React.FC = () => {
-    return (
-        <nav className="navbar">
-            <div className="navbar-brand">
-                <Link to="/">Chemistry Billboard</Link>
-            </div>
-            <ul className="navbar-links">
-                <li>
-                    <Link to="/current">Current Billboard</Link>
-                </li>
-                <li>
-                    <Link to="/archive">Billboard Archive</Link>
-                </li>
-                <li>
-                    <Link to="/quiz">Take a Quiz</Link>
-                </li>
-                <li>
-                    <Link to="/drawing">Enter Drawing</Link>
-                </li>
-                <li>
-                    <Link to="/admin">Admin</Link>
-                </li>
-            </ul>
-        </nav>
-    );
+  return (
+    <nav className="navbar" aria-label="Main navigation">
+      <div className="container navbar-inner">
+        <Link to="/" className="navbar-brand">Chemistry Billboard</Link>
+        <ul className="navbar-links">
+          <li><Link to="/">Home</Link></li>
+          <li><Link to="/archive">Archive</Link></li>
+          <li><Link to="/quiz">Quiz</Link></li>
+          <li><Link to="/drawing">Drawing</Link></li>
+          <li><Link to="/admin">Admin</Link></li>
+        </ul>
+      </div>
+    </nav>
+  );
 };
 
 export default Navbar;

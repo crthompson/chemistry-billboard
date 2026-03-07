@@ -1,1 +1,31 @@
-.navbar { display: flex; gap: 1rem; padding: 1rem; }
+.navbar {
+  background: #fff;
+  border-bottom: 1px solid #e5e7ef;
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .75rem 0;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  color: var(--wsu-purple);
+}
+
+.navbar-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar-links a {
+  color: #2d3441;
+  font-weight: 500;
+}

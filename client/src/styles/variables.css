@@ -1,11 +1,12 @@
 :root {
-  --primary-color: #4CAF50;
-  --secondary-color: #FFC107;
-  --background-color: #F5F5F5;
-  --text-color: #333333;
-  --header-height: 60px;
-  --footer-height: 40px;
-  --border-radius: 4px;
-  --box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  --transition-speed: 0.3s;
+  --wsu-purple: #4b2e83;
+  --wsu-purple-dark: #351f5b;
+  --wsu-gray-900: #1f2430;
+  --wsu-gray-700: #4f5b66;
+  --wsu-gray-100: #f5f7fb;
+  --wsu-white: #ffffff;
+  --accent-gold: #d6b45a;
+
+  --radius: 12px;
+  --shadow: 0 10px 28px rgba(31, 36, 48, 0.08);
 }

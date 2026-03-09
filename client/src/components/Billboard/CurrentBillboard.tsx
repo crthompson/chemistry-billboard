@@ -33,8 +33,8 @@ const CurrentBillboard: React.FC = () => {
     return (
         <div className="current-billboard">
             <h2>{billboard.title}</h2>
-            <img src={billboard.imageUrl} alt={billboard.title} />
-            <p>{billboard.description}</p>
+            {billboard.imageUrl && <img src={billboard.imageUrl} alt={billboard.title} />}
+            <p>{billboard.description || billboard.content}</p>
         </div>
     );
 };

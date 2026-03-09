@@ -1,20 +1,17 @@
-import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import app from './app';
+import { ensureAdminUser } from './controllers/authController';
+import { initSqlite } from './store/sqlite';
 
 dotenv.config();
 
 const port = Number(process.env.PORT || 3000);
-const mongoUri = process.env.MONGODB_URI || process.env.DB_URI;
 
 const start = async () => {
   try {
-    if (mongoUri) {
-      await mongoose.connect(mongoUri);
-      console.log('Connected to MongoDB');
-    } else {
-      console.warn('MONGODB_URI/DB_URI not set; starting without database connection');
-    }
+    await initSqlite();
+    await ensureAdminUser();
+    console.log('SQLite initialized');
 
     app.listen(port, '0.0.0.0', () => {
       console.log(`Server listening on ${port}`);

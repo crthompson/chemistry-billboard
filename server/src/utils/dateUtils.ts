@@ -2,6 +2,10 @@ export const getCurrentMonth = (): string => {
   return new Date().toLocaleString('en-US', { month: 'long' });
 };
 
+export const getCurrentYear = (): number => {
+  return new Date().getFullYear();
+};
+
 export const getPreviousMonths = (count = 12): string[] => {
   const months: string[] = [];
   const date = new Date();

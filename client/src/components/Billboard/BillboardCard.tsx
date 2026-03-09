@@ -10,7 +10,7 @@ interface BillboardCardProps {
 const BillboardCard: React.FC<BillboardCardProps> = ({ title, date, description, imageUrl }) => {
     return (
         <div className="billboard-card">
-            <img src={imageUrl} alt={title} className="billboard-image" />
+            {imageUrl ? <img src={imageUrl} alt={title} className="billboard-image" /> : null}
             <div className="billboard-content">
                 <h3 className="billboard-title">{title}</h3>
                 <p className="billboard-date">{date}</p>

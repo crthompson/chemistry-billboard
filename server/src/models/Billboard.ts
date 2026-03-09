@@ -17,6 +17,10 @@ const billboardSchema = new Schema({
         type: Number,
         required: true,
     },
+    imageUrl: {
+        type: String,
+        required: false,
+    },
     createdAt: {
         type: Date,
         default: Date.now,

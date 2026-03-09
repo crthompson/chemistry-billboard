@@ -2,6 +2,8 @@ import mongoose, { Schema, Document } from 'mongoose';
 
 export interface IQuiz extends Document {
     title: string;
+    month: string;
+    year: number;
     questions: Array<{
         question: string;
         options: string[];
@@ -13,6 +15,8 @@ export interface IQuiz extends Document {
 
 const QuizSchema: Schema = new Schema({
     title: { type: String, required: true },
+    month: { type: String, required: true },
+    year: { type: Number, required: true },
     questions: [{
         question: { type: String, required: true },
         options: { type: [String], required: true },

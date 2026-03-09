@@ -6,6 +6,11 @@ primary_region = "ord"
 
 [env]
   NODE_ENV = "production"
+  SQLITE_PATH = "/data/chemistry.db"
+
+[mounts]
+  source = "chemistry_data"
+  destination = "/data"
 
 [http_service]
   internal_port = 3000

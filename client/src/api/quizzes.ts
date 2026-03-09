@@ -9,8 +9,8 @@ export const fetchQuizzes = async () => {
 
 export const fetchQuiz = async (quizId?: string) => {
   if (!quizId) {
-    const quizzes = await fetchQuizzes();
-    return Array.isArray(quizzes) ? quizzes[0] : quizzes;
+    const response = await axios.get(`${API_URL}/current`);
+    return response.data;
   }
 
   const response = await axios.get(`${API_URL}/${quizId}`);

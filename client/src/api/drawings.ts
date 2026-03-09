@@ -1,6 +1,10 @@
 import axios from 'axios';
 
 const API_URL = '/api/drawings';
+const authHeaders = () => {
+    const token = localStorage.getItem('adminToken');
+    return token ? { Authorization: `Bearer ${token}` } : {};
+};
 
 export const enterDrawing = async (entryData: { name: string; email: string }) => {
     try {
@@ -24,7 +28,7 @@ export const fetchPreviousWinners = async () => {
 
 export const fetchDrawingEntries = async () => {
     try {
-        const response = await axios.get(`${API_URL}/entries`);
+        const response = await axios.get(`${API_URL}/entries`, { headers: authHeaders() });
         return response.data;
     } catch (error) {
         const message = error instanceof Error ? error.message : 'unknown error';
@@ -34,7 +38,7 @@ export const fetchDrawingEntries = async () => {
 
 export const deleteDrawingEntry = async (id: string) => {
     try {
-        const response = await axios.delete(`${API_URL}/entries/${id}`);
+        const response = await axios.delete(`${API_URL}/entries/${id}`, { headers: authHeaders() });
         return response.data;
     } catch (error) {
         const message = error instanceof Error ? error.message : 'unknown error';
